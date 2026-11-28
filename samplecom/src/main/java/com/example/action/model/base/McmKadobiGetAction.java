@@ -4,19 +4,19 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.example.entity.MsyKadobi;
+import com.example.entity.McmKadobi;
 
 import jp.co.golorp.emarf.action.BaseAction;
 import jp.co.golorp.emarf.exception.NoDataError;
 
 /**
- * MSY_KADOBI照会
+ * MCM_KADOBI照会
  *
  * @author emarfkrow
  */
-public class MsyKadobiGetAction extends BaseAction {
+public class McmKadobiGetAction extends BaseAction {
 
-    /** MSY_KADOBI照会処理 */
+    /** MCM_KADOBI照会処理 */
     @Override
     public Map<String, Object> running(final LocalDateTime at, final String by, final Map<String, Object> form) {
 
@@ -27,7 +27,7 @@ public class MsyKadobiGetAction extends BaseAction {
 
         Object kadoYmd = form.get("kadoYmd");
         if (kadoYmd == null) {
-            kadoYmd = form.get("MsyKadobi.kadoYmd");
+            kadoYmd = form.get("McmKadobi.kadoYmd");
         }
         if (kadoYmd == null) {
             isAllKey = false;
@@ -35,7 +35,7 @@ public class MsyKadobiGetAction extends BaseAction {
 
         Object bushoId = form.get("bushoId");
         if (bushoId == null) {
-            bushoId = form.get("MsyKadobi.bushoId");
+            bushoId = form.get("McmKadobi.bushoId");
         }
         if (bushoId == null) {
             isAllKey = false;
@@ -47,8 +47,8 @@ public class MsyKadobiGetAction extends BaseAction {
         }
 
         try {
-            MsyKadobi msyKadobi = MsyKadobi.get(kadoYmd, bushoId);
-            map.put("MsyKadobi", msyKadobi);
+            McmKadobi mcmKadobi = McmKadobi.get(kadoYmd, bushoId);
+            map.put("McmKadobi", mcmKadobi);
         } catch (NoDataError e) {
             if (form.get("IsSilent") == null || !form.get("IsSilent").equals("true")) {
                 throw e;

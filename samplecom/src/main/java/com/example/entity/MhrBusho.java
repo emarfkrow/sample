@@ -18,7 +18,7 @@ public class MhrBusho implements IEntity {
     public MhrBusho(final String[] values) {
         this.setBushoId(values[0]);
         this.setBushoMei(values[1]);
-        this.setOyaBushoId(values[2]);
+        this.setPBushoId(values[2]);
         this.setTekiyoBi(values[3]);
         this.setHaishiBi(values[4]);
         this.setInsertTs(values[5]);
@@ -31,7 +31,7 @@ public class MhrBusho implements IEntity {
     public MhrBusho(final java.util.Map<String, Object> map) {
         this.setBushoId(IgnoreCaseLinkedMap.get(map, "BUSHO_ID"));
         this.setBushoMei(IgnoreCaseLinkedMap.get(map, "BUSHO_MEI"));
-        this.setOyaBushoId(IgnoreCaseLinkedMap.get(map, "OYA_BUSHO_ID"));
+        this.setPBushoId(IgnoreCaseLinkedMap.get(map, "P_BUSHO_ID"));
         this.setTekiyoBi(IgnoreCaseLinkedMap.get(map, "TEKIYO_BI"));
         this.setHaishiBi(IgnoreCaseLinkedMap.get(map, "HAISHI_BI"));
         this.setInsertTs(IgnoreCaseLinkedMap.get(map, "INSERT_TS"));
@@ -55,7 +55,7 @@ public class MhrBusho implements IEntity {
     public boolean isEmpty() {
         boolean isEmpty = true;
         isEmpty &= this.bushoMei == null || this.bushoMei.toString().replaceAll("　| ", "").equals("");
-        isEmpty &= this.oyaBushoId == null || this.oyaBushoId.toString().replaceAll("　| ", "").equals("");
+        isEmpty &= this.pBushoId == null || this.pBushoId.toString().replaceAll("　| ", "").equals("");
         isEmpty &= this.tekiyoBi == null || this.tekiyoBi.toString().replaceAll("　| ", "").equals("");
         isEmpty &= this.haishiBi == null || this.haishiBi.toString().replaceAll("　| ", "").equals("");
         return isEmpty;
@@ -107,35 +107,35 @@ public class MhrBusho implements IEntity {
         this.bushoMei = StringUtil.ifNull(o);
     }
 
-    /** OYA_BUSHO_ID */
-    private Integer oyaBushoId;
+    /** P_BUSHO_ID */
+    private Integer pBushoId;
 
-    /** @return OYA_BUSHO_ID */
-    @com.fasterxml.jackson.annotation.JsonProperty(value = "OYA_BUSHO_ID", index = 4)
-    public Integer getOyaBushoId() {
-        return this.oyaBushoId;
+    /** @return P_BUSHO_ID */
+    @com.fasterxml.jackson.annotation.JsonProperty(value = "P_BUSHO_ID", index = 4)
+    public Integer getPBushoId() {
+        return this.pBushoId;
     }
 
-    /** @param o OYA_BUSHO_ID */
-    public void setOyaBushoId(final Object o) {
-        this.oyaBushoId = StringUtil.ifNullInteger(o);
+    /** @param o P_BUSHO_ID */
+    public void setPBushoId(final Object o) {
+        this.pBushoId = StringUtil.ifNullInteger(o);
     }
 
     /** 親部署ID参照 */
     @jp.co.golorp.emarf.validation.ReferMei
-    private String oyaBushoMei;
+    private String pBushoMei;
 
     /** @return 親部署ID参照 */
-    @com.fasterxml.jackson.annotation.JsonProperty(value = "OYA_BUSHO_MEI", index = 5)
-    public String getOyaBushoMei() {
-        return this.oyaBushoMei;
+    @com.fasterxml.jackson.annotation.JsonProperty(value = "P_BUSHO_MEI", index = 5)
+    public String getPBushoMei() {
+        return this.pBushoMei;
     }
 
     /** @param o 親部署ID参照 */
-    public void setOyaBushoMei(final Object o) {
-        this.oyaBushoMei = null;
+    public void setPBushoMei(final Object o) {
+        this.pBushoMei = null;
         if (o != null) {
-            this.oyaBushoMei = o.toString();
+            this.pBushoMei = o.toString();
         }
     }
 
@@ -292,7 +292,7 @@ public class MhrBusho implements IEntity {
         sql += "SELECT \n";
         sql += "      a.\"BUSHO_ID\" \n";
         sql += "    , a.\"BUSHO_MEI\" \n";
-        sql += "    , a.\"OYA_BUSHO_ID\" \n";
+        sql += "    , a.\"P_BUSHO_ID\" \n";
         sql += "    , TO_CHAR (a.\"TEKIYO_BI\", 'YYYY-MM-DD') AS TEKIYO_BI \n";
         sql += "    , TO_CHAR (a.\"HAISHI_BI\", 'YYYY-MM-DD') AS HAISHI_BI \n";
         sql += "    , TO_CHAR (a.\"INSERT_TS\", 'YYYY-MM-DD HH24:MI:SS.FF3') AS INSERT_TS \n";
@@ -328,7 +328,7 @@ public class MhrBusho implements IEntity {
         java.util.List<String> nameList = new java.util.ArrayList<String>();
         nameList.add("\"BUSHO_ID\" -- :busho_id");
         nameList.add("\"BUSHO_MEI\" -- :busho_mei");
-        nameList.add("\"OYA_BUSHO_ID\" -- :oya_busho_id");
+        nameList.add("\"P_BUSHO_ID\" -- :p_busho_id");
         nameList.add("\"TEKIYO_BI\" -- :tekiyo_bi");
         nameList.add("\"HAISHI_BI\" -- :haishi_bi");
         nameList.add("\"INSERT_TS\" -- :insert_ts");
@@ -343,7 +343,7 @@ public class MhrBusho implements IEntity {
         java.util.List<String> valueList = new java.util.ArrayList<String>();
         valueList.add(":busho_id");
         valueList.add(":busho_mei");
-        valueList.add(":oya_busho_id");
+        valueList.add(":p_busho_id");
         valueList.add("TO_DATE (SUBSTR (:tekiyo_bi, 0, 10), 'YYYY-MM-DD')");
         valueList.add("TO_DATE (SUBSTR (:haishi_bi, 0, 10), 'YYYY-MM-DD')");
         valueList.add("TO_TIMESTAMP (REPLACE (SUBSTR (:insert_ts, 0, 23), 'T', ' '), 'YYYY-MM-DD HH24:MI:SS.FF3')");
@@ -381,7 +381,7 @@ public class MhrBusho implements IEntity {
         java.util.List<String> setList = new java.util.ArrayList<String>();
         setList.add("\"BUSHO_ID\" = :busho_id");
         setList.add("\"BUSHO_MEI\" = :busho_mei");
-        setList.add("\"OYA_BUSHO_ID\" = :oya_busho_id");
+        setList.add("\"P_BUSHO_ID\" = :p_busho_id");
         setList.add("\"TEKIYO_BI\" = TO_DATE (SUBSTR (:tekiyo_bi, 0, 10), 'YYYY-MM-DD')");
         setList.add("\"HAISHI_BI\" = TO_DATE (SUBSTR (:haishi_bi, 0, 10), 'YYYY-MM-DD')");
         setList.add("\"UPDATE_TS\" = TO_TIMESTAMP (REPLACE (SUBSTR (:update_ts, 0, 23), 'T', ' '), 'YYYY-MM-DD HH24:MI:SS.FF3')");
@@ -410,7 +410,7 @@ public class MhrBusho implements IEntity {
         java.util.Map<String, Object> map = new java.util.HashMap<String, Object>();
         map.put("busho_id", this.bushoId);
         map.put("busho_mei", this.bushoMei);
-        map.put("oya_busho_id", this.oyaBushoId);
+        map.put("p_busho_id", this.pBushoId);
         map.put("tekiyo_bi", this.tekiyoBi);
         map.put("haishi_bi", this.haishiBi);
         map.put("insert_ts", at);
@@ -433,8 +433,8 @@ public class MhrBusho implements IEntity {
         if (this.bushoMei != null) {
             map.put("busho_mei", this.bushoMei);
         }
-        if (this.oyaBushoId != null) {
-            map.put("oya_busho_id", this.oyaBushoId);
+        if (this.pBushoId != null) {
+            map.put("p_busho_id", this.pBushoId);
         }
         if (this.tekiyoBi != null) {
             map.put("tekiyo_bi", this.tekiyoBi);

@@ -23,7 +23,7 @@ public class M05Saiki implements IEntity {
         this.setNorefNo(values[4]);
         this.setExIdrefId(values[5]);
         this.setExIdbnBn(values[6]);
-        this.setOyaSaikiId(values[7]);
+        this.setPSaikiId(values[7]);
         this.setInsertTs(values[8]);
         this.setInsertUserId(values[9]);
         this.setUpdateTs(values[10]);
@@ -39,7 +39,7 @@ public class M05Saiki implements IEntity {
         this.setNorefNo(IgnoreCaseLinkedMap.get(map, "NOREF_NO"));
         this.setExIdrefId(IgnoreCaseLinkedMap.get(map, "EX_IDREF_ID"));
         this.setExIdbnBn(IgnoreCaseLinkedMap.get(map, "EX_IDBN_BN"));
-        this.setOyaSaikiId(IgnoreCaseLinkedMap.get(map, "OYA_SAIKI_ID"));
+        this.setPSaikiId(IgnoreCaseLinkedMap.get(map, "P_SAIKI_ID"));
         this.setInsertTs(IgnoreCaseLinkedMap.get(map, "INSERT_TS"));
         this.setInsertUserId(IgnoreCaseLinkedMap.get(map, "INSERT_USER_ID"));
         this.setUpdateTs(IgnoreCaseLinkedMap.get(map, "UPDATE_TS"));
@@ -66,7 +66,7 @@ public class M05Saiki implements IEntity {
         isEmpty &= this.norefNo == null || this.norefNo.toString().replaceAll("　| ", "").equals("");
         isEmpty &= this.exIdrefId == null || this.exIdrefId.toString().replaceAll("　| ", "").equals("");
         isEmpty &= this.exIdbnBn == null || this.exIdbnBn.toString().replaceAll("　| ", "").equals("");
-        isEmpty &= this.oyaSaikiId == null || this.oyaSaikiId.toString().replaceAll("　| ", "").equals("");
+        isEmpty &= this.pSaikiId == null || this.pSaikiId.toString().replaceAll("　| ", "").equals("");
         return isEmpty;
     }
 
@@ -276,35 +276,35 @@ public class M05Saiki implements IEntity {
         }
     }
 
-    /** OYA_SAIKI_ID */
-    private Integer oyaSaikiId;
+    /** P_SAIKI_ID */
+    private Integer pSaikiId;
 
-    /** @return OYA_SAIKI_ID */
-    @com.fasterxml.jackson.annotation.JsonProperty(value = "OYA_SAIKI_ID", index = 14)
-    public Integer getOyaSaikiId() {
-        return this.oyaSaikiId;
+    /** @return P_SAIKI_ID */
+    @com.fasterxml.jackson.annotation.JsonProperty(value = "P_SAIKI_ID", index = 14)
+    public Integer getPSaikiId() {
+        return this.pSaikiId;
     }
 
-    /** @param o OYA_SAIKI_ID */
-    public void setOyaSaikiId(final Object o) {
-        this.oyaSaikiId = StringUtil.ifNullInteger(o);
+    /** @param o P_SAIKI_ID */
+    public void setPSaikiId(final Object o) {
+        this.pSaikiId = StringUtil.ifNullInteger(o);
     }
 
     /** 親再帰ID参照 */
     @jp.co.golorp.emarf.validation.ReferMei
-    private String oyaSaikiMei;
+    private String pSaikiMei;
 
     /** @return 親再帰ID参照 */
-    @com.fasterxml.jackson.annotation.JsonProperty(value = "OYA_SAIKI_MEI", index = 15)
-    public String getOyaSaikiMei() {
-        return this.oyaSaikiMei;
+    @com.fasterxml.jackson.annotation.JsonProperty(value = "P_SAIKI_MEI", index = 15)
+    public String getPSaikiMei() {
+        return this.pSaikiMei;
     }
 
     /** @param o 親再帰ID参照 */
-    public void setOyaSaikiMei(final Object o) {
-        this.oyaSaikiMei = null;
+    public void setPSaikiMei(final Object o) {
+        this.pSaikiMei = null;
         if (o != null) {
-            this.oyaSaikiMei = o.toString();
+            this.pSaikiMei = o.toString();
         }
     }
 
@@ -426,7 +426,7 @@ public class M05Saiki implements IEntity {
         sql += "    , RTRIM (RTRIM (a.\"NOREF_NO\"), '　') AS NOREF_NO \n";
         sql += "    , a.\"EX_IDREF_ID\" \n";
         sql += "    , a.\"EX_IDBN_BN\" \n";
-        sql += "    , a.\"OYA_SAIKI_ID\" \n";
+        sql += "    , a.\"P_SAIKI_ID\" \n";
         sql += "    , TO_CHAR (a.\"INSERT_TS\", 'YYYY-MM-DD HH24:MI:SS.FF3') AS INSERT_TS \n";
         sql += "    , RTRIM (RTRIM (a.\"INSERT_USER_ID\"), '　') AS INSERT_USER_ID \n";
         sql += "    , TO_CHAR (a.\"UPDATE_TS\", 'YYYY-MM-DD HH24:MI:SS.FF3') AS UPDATE_TS \n";
@@ -465,7 +465,7 @@ public class M05Saiki implements IEntity {
         nameList.add("\"NOREF_NO\" -- :noref_no");
         nameList.add("\"EX_IDREF_ID\" -- :ex_idref_id");
         nameList.add("\"EX_IDBN_BN\" -- :ex_idbn_bn");
-        nameList.add("\"OYA_SAIKI_ID\" -- :oya_saiki_id");
+        nameList.add("\"P_SAIKI_ID\" -- :p_saiki_id");
         nameList.add("\"INSERT_TS\" -- :insert_ts");
         nameList.add("\"INSERT_USER_ID\" -- :insert_user_id");
         nameList.add("\"UPDATE_TS\" -- :update_ts");
@@ -483,7 +483,7 @@ public class M05Saiki implements IEntity {
         valueList.add(":noref_no");
         valueList.add(":ex_idref_id");
         valueList.add(":ex_idbn_bn");
-        valueList.add(":oya_saiki_id");
+        valueList.add(":p_saiki_id");
         valueList.add("TO_TIMESTAMP (REPLACE (SUBSTR (:insert_ts, 0, 23), 'T', ' '), 'YYYY-MM-DD HH24:MI:SS.FF3')");
         valueList.add(":insert_user_id");
         valueList.add("TO_TIMESTAMP (REPLACE (SUBSTR (:update_ts, 0, 23), 'T', ' '), 'YYYY-MM-DD HH24:MI:SS.FF3')");
@@ -524,7 +524,7 @@ public class M05Saiki implements IEntity {
         setList.add("\"NOREF_NO\" = :noref_no");
         setList.add("\"EX_IDREF_ID\" = :ex_idref_id");
         setList.add("\"EX_IDBN_BN\" = :ex_idbn_bn");
-        setList.add("\"OYA_SAIKI_ID\" = :oya_saiki_id");
+        setList.add("\"P_SAIKI_ID\" = :p_saiki_id");
         setList.add("\"UPDATE_TS\" = TO_TIMESTAMP (REPLACE (SUBSTR (:update_ts, 0, 23), 'T', ' '), 'YYYY-MM-DD HH24:MI:SS.FF3')");
         setList.add("\"UPDATE_USER_ID\" = :update_user_id");
         return String.join("\r\n    , ", setList);
@@ -556,7 +556,7 @@ public class M05Saiki implements IEntity {
         map.put("noref_no", this.norefNo);
         map.put("ex_idref_id", this.exIdrefId);
         map.put("ex_idbn_bn", this.exIdbnBn);
-        map.put("oya_saiki_id", this.oyaSaikiId);
+        map.put("p_saiki_id", this.pSaikiId);
         map.put("insert_ts", at);
         map.put("insert_user_id", by);
         map.put("update_ts", at);
@@ -592,8 +592,8 @@ public class M05Saiki implements IEntity {
         if (this.exIdbnBn != null) {
             map.put("ex_idbn_bn", this.exIdbnBn);
         }
-        if (this.oyaSaikiId != null) {
-            map.put("oya_saiki_id", this.oyaSaikiId);
+        if (this.pSaikiId != null) {
+            map.put("p_saiki_id", this.pSaikiId);
         }
         map.put("insert_ts", at);
         map.put("insert_user_id", by);

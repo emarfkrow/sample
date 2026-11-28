@@ -1,3 +1,0 @@
-/**
- * MSY_KADOBI script
- */

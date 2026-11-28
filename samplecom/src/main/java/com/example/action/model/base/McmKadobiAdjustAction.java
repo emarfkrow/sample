@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.example.entity.MsyKadobi;
+import com.example.entity.McmKadobi;
 
 import jp.co.golorp.emarf.action.BaseAction;
 import jp.co.golorp.emarf.exception.OptLockError;
@@ -16,7 +16,7 @@ import jp.co.golorp.emarf.validation.FormValidator;
  *
  * @author emarfkrow
  */
-public class MsyKadobiAdjustAction extends BaseAction {
+public class McmKadobiAdjustAction extends BaseAction {
 
     /** 稼働日マスタ更新処理 */
     @Override
@@ -25,20 +25,20 @@ public class MsyKadobiAdjustAction extends BaseAction {
         // 主キーが不足していたらエラー
         Object kadoYmd = form.get("kadoYmd");
         if (kadoYmd == null) {
-            kadoYmd = form.get("MsyKadobi.kadoYmd");
+            kadoYmd = form.get("McmKadobi.kadoYmd");
         }
         if (kadoYmd == null) {
             throw new OptLockError("error.cant.adjust", "稼働日マスタ");
         }
         Object bushoId = form.get("bushoId");
         if (bushoId == null) {
-            bushoId = form.get("MsyKadobi.bushoId");
+            bushoId = form.get("McmKadobi.bushoId");
         }
         if (bushoId == null) {
             throw new OptLockError("error.cant.adjust", "稼働日マスタ");
         }
 
-        MsyKadobi e = FormValidator.toBean(MsyKadobi.class.getName(), form);
+        McmKadobi e = FormValidator.toBean(McmKadobi.class.getName(), form);
         if (e.update(at, by) != 1) {
             throw new OptLockError("error.cant.adjust", "稼働日マスタ");
         }

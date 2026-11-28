@@ -6,7 +6,7 @@ import jp.co.golorp.emarf.process.BaseProcess;
 import jp.co.golorp.emarf.validation.IForm;
 
 /**
- * 選択登録フォーム
+ * 選抜登録フォーム
  *
  * @author emarfkrow
  */

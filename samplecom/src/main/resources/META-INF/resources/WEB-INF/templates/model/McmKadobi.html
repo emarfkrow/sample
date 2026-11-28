@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{common/base}">
+<head>
+<meta charset="UTF-8">
+<title th:text="#{McmKadobi.title}">MCM_KADOBI</title>
+<style type="text/css">
+</style>
+<script type="text/javascript">
+
+</script>
+<script th:src="@{/model/McmKadobi.js}"></script>
+<script th:src="@{/model/McmKadobiGridColumns.js}"></script>
+<!-- MCM_KADOBIの参照モデルのグリッド定義 -->
+<script th:src="@{/model/MhrBusho.js}"></script>
+<script th:src="@{/model/MhrBushoGridColumns.js}"></script>
+  <!-- MHR_BUSHOの参照モデルのグリッド定義 -->
+  <script th:src="@{/model/MhrUser.js}"></script>
+  <script th:src="@{/model/MhrUserGridColumns.js}"></script>
+</head>
+<body>
+  <div layout:fragment="article">
+    <h2 th:text="#{McmKadobi.h2}">h2</h2>
+    <form name="McmKadobiRegistForm" action="McmKadobiRegist.ajax" class="regist">
+      <fieldset>
+        <legend th:text="#{McmKadobi.legend}">legend</legend>
+        <div id="kadoYmd">
+          <label for="McmKadobi.kadoYmd" th:text="#{McmKadobi.kadoYmd}">KADO_YMD</label><input type="text" id="McmKadobi.kadoYmd" name="McmKadobi.kadoYmd" maxlength="8" class=" primaryKey notblank datepicker" data-format="yymmdd" />
+        </div>
+        <div id="bushoId">
+          <label for="McmKadobi.bushoId" th:text="#{McmKadobi.bushoId}">BUSHO_ID</label><input type="text" id="McmKadobi.bushoId" name="McmKadobi.bushoId" maxlength="10" class=" primaryKey refer notblank" data-referFor="McmKadobi.bushoId" data-json="MhrBushoCorrect.json" data-srcDef="BUSHO_ID:McmKadobi.bushoId" data-destDef="McmKadobi.bushoMei:BUSHO_MEI" /><a id="McmKadobi.bushoId" th:href="@{/model/MhrBushoS.html?action=MhrBushoCorrect.ajax}" target="dialog" class=" primaryKey refer correct" th:text="#{common.correct}" tabindex="-1">...</a><span id="McmKadobi.bushoMei" class=" primaryKey refer correct" data-referFor="McmKadobi.bushoId" data-json="MhrBushoCorrect.json" data-srcDef="BUSHO_ID:McmKadobi.bushoId" data-destDef="McmKadobi.bushoMei:BUSHO_MEI"></span>
+        </div>
+        <div id="kadobiF">
+          <fieldset id="McmKadobi.kadobiFList" data-options="MsyKbnValSearch.json" data-optionParams="KBN_NM:KADOBI_F" data-optionValue="KBN_VAL" data-optionLabel="KBN_VAL_MEI">
+            <legend th:text="#{McmKadobi.kadobiF}">KADOBI_F</legend>
+          </fieldset>
+        </div>
+        <div id="memo">
+          <label for="McmKadobi.memo" th:text="#{McmKadobi.memo}">MEMO</label><input type="text" id="McmKadobi.memo" name="McmKadobi.memo" maxlength="300" class="" />
+        </div>
+        <div id="insertTs">
+          <label th:text="#{McmKadobi.insertTs}" class="meta">INSERT_TS</label><span id="McmKadobi.insertTs" class="meta YmdHmsS"></span><input type="hidden" id="McmKadobi.insertTs" name="McmKadobi.insertTs" class="meta" />
+        </div>
+        <div id="insertUserId">
+          <label th:text="#{McmKadobi.insertUserId}" class="meta">INSERT_USER_ID</label><span id="McmKadobi.insertUserId" class="meta"></span><input type="hidden" id="McmKadobi.insertUserId" name="McmKadobi.insertUserId" class="meta" />
+          <span id="McmKadobi.insertUserSei" class="refer meta" data-referFor="McmKadobi.insertUserId" data-json="MhrUserSearch.json" data-srcDef="USER_ID:McmKadobi.insertUserId" data-destDef="McmKadobi.insertUserSei:USER_SEI"></span>
+        </div>
+        <div id="updateTs">
+          <label th:text="#{McmKadobi.updateTs}" class="meta">UPDATE_TS</label><span id="McmKadobi.updateTs" class="meta YmdHmsS"></span><input type="hidden" id="McmKadobi.updateTs" name="McmKadobi.updateTs" class="meta" />
+        </div>
+        <div id="updateUserId">
+          <label th:text="#{McmKadobi.updateUserId}" class="meta">UPDATE_USER_ID</label><span id="McmKadobi.updateUserId" class="meta"></span><input type="hidden" id="McmKadobi.updateUserId" name="McmKadobi.updateUserId" class="meta" />
+          <span id="McmKadobi.updateUserSei" class="refer meta" data-referFor="McmKadobi.updateUserId" data-json="MhrUserSearch.json" data-srcDef="USER_ID:McmKadobi.updateUserId" data-destDef="McmKadobi.updateUserSei:USER_SEI"></span>
+        </div>
+      </fieldset>
+      <div class="buttons">
+        <button type="button" id="RefreshMcmKadobi" th:text="#{common.reset}" class="reset" onClick="Dialogate.refresh(event);">reset</button>
+        <a th:href="@{McmKadobiGet.xlsx(baseMei=#{McmKadobi.h2})}" id="McmKadobiGet.xlsx" th:text="#{common.xlsx}" class="output" tabindex="-1">xlsx</a>
+        <a th:href="@{McmKadobiGet.pdf(baseMei=#{McmKadobi.h2})}" id="McmKadobiGet.pdf" th:text="#{common.pdf}" class="output" tabindex="-1" target="blank">pdf</a>
+      </div>
+      <div class="submits">
+        <button id="DeleteMcmKadobi" type="submit" class="delete" data-action="McmKadobiDelete.ajax" th:text="#{common.delete}" tabindex="-1">delete</button>
+        <button id="RegistMcmKadobi" type="submit" class="regist" th:text="#{common.regist}">regist</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,8 +1,8 @@
 SELECT
       a."BUSHO_ID" AS "BUSHO_ID"
     , a."BUSHO_MEI" AS "BUSHO_MEI"
-    , a."OYA_BUSHO_ID" AS "OYA_BUSHO_ID"
-    , (SELECT r0."BUSHO_MEI" FROM MHR_BUSHO r0 WHERE r0."BUSHO_ID" = a."OYA_BUSHO_ID") AS "OYA_BUSHO_MEI"
+    , a."P_BUSHO_ID" AS "P_BUSHO_ID"
+    , (SELECT r0."BUSHO_MEI" FROM MHR_BUSHO r0 WHERE r0."BUSHO_ID" = a."P_BUSHO_ID") AS "P_BUSHO_MEI"
     , TO_CHAR (a."TEKIYO_BI", 'YYYY-MM-DD') AS "TEKIYO_BI"
     , TO_CHAR (a."HAISHI_BI", 'YYYY-MM-DD') AS "HAISHI_BI"
     , TO_CHAR (a."INSERT_TS", 'YYYY-MM-DD HH24:MI:SS.FF3') AS "INSERT_TS"
@@ -17,7 +17,7 @@ WHERE
     1 = 1 
     AND a."BUSHO_ID" = :busho_id 
     AND UPPER (RTRIM (RTRIM (a."BUSHO_MEI"), '　')) LIKE UPPER ('%' || :busho_mei || '%') 
-    AND a."OYA_BUSHO_ID" = :oya_busho_id 
+    AND a."P_BUSHO_ID" = :p_busho_id 
     AND a."TEKIYO_BI" = TO_DATE (SUBSTR (:tekiyo_bi, 0, 10), 'YYYY-MM-DD') 
     AND a."TEKIYO_BI" >= TO_DATE (SUBSTR (:tekiyo_bi_1 , 0, 10), 'YYYY-MM-DD')
     AND a."TEKIYO_BI" <= TO_DATE (SUBSTR (:tekiyo_bi_2 , 0, 10), 'YYYY-MM-DD')

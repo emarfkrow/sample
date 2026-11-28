@@ -119,16 +119,16 @@ public class M05SaikiRegistForm implements IForm {
 
     /** 親再帰ID */
     @jakarta.validation.constraints.Pattern(groups = jp.co.golorp.emarf.validation.Regist.class, regexp = "(-?[0-9]{0,10}\\.?[0-9]{0,0}?)?")
-    private String oyaSaikiId;
+    private String pSaikiId;
 
     /** @return 親再帰ID */
-    public String getOyaSaikiId() {
-        return oyaSaikiId;
+    public String getPSaikiId() {
+        return pSaikiId;
     }
 
     /** @param p 親再帰ID */
-    public void setOyaSaikiId(final String p) {
-        this.oyaSaikiId = p;
+    public void setPSaikiId(final String p) {
+        this.pSaikiId = p;
     }
 
     /** 更新タイムスタンプ */
@@ -180,8 +180,8 @@ public class M05SaikiRegistForm implements IForm {
         baseProcess.masterCheck(errors, "M05IdbnSearch", "exIdbnBn", exIdbnBnParams, jp.co.golorp.emarf.util.Messages.get("M05Saiki.exIdbnBn"));
 
         // 親再帰ID のマスタチェック
-        Map<String, Object> oyaSaikiIdParams = new java.util.HashMap<String, Object>();
-        oyaSaikiIdParams.put("saikiId", this.oyaSaikiId);
-        baseProcess.masterCheck(errors, "M05SaikiSearch", "oyaSaikiId", oyaSaikiIdParams, jp.co.golorp.emarf.util.Messages.get("M05Saiki.oyaSaikiId"));
+        Map<String, Object> pSaikiIdParams = new java.util.HashMap<String, Object>();
+        pSaikiIdParams.put("saikiId", this.pSaikiId);
+        baseProcess.masterCheck(errors, "M05SaikiSearch", "pSaikiId", pSaikiIdParams, jp.co.golorp.emarf.util.Messages.get("M05Saiki.pSaikiId"));
     }
 }

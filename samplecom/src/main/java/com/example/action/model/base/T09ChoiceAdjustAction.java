@@ -12,13 +12,13 @@ import jp.co.golorp.emarf.util.Messages;
 import jp.co.golorp.emarf.validation.FormValidator;
 
 /**
- * 選択更新
+ * 選抜更新
  *
  * @author emarfkrow
  */
 public class T09ChoiceAdjustAction extends BaseAction {
 
-    /** 選択更新処理 */
+    /** 選抜更新処理 */
     @Override
     public Map<String, Object> running(final LocalDateTime at, final String by, final Map<String, Object> form) {
 
@@ -28,12 +28,12 @@ public class T09ChoiceAdjustAction extends BaseAction {
             choiceId = form.get("T09Choice.choiceId");
         }
         if (choiceId == null) {
-            throw new OptLockError("error.cant.adjust", "選択");
+            throw new OptLockError("error.cant.adjust", "選抜");
         }
 
         T09Choice e = FormValidator.toBean(T09Choice.class.getName(), form);
         if (e.update(at, by) != 1) {
-            throw new OptLockError("error.cant.adjust", "選択");
+            throw new OptLockError("error.cant.adjust", "選抜");
         }
 
         Map<String, Object> map = new HashMap<String, Object>();

@@ -13,7 +13,7 @@ $(function() {
         Column.refer('NOREF_NO', Messages['M05SaikiGrid.norefNo'], 100, '', 'NOREF_MEI'),
         Column.refer('EX_IDREF_ID', Messages['M05SaikiGrid.exIdrefId'], 100, '', 'EX_IDREF_MEI'),
         Column.refer('EX_IDBN_BN', Messages['M05SaikiGrid.exIdbnBn'], 100, '', 'EX_IDBN_NO'),
-        Column.refer('OYA_SAIKI_ID', Messages['M05SaikiGrid.oyaSaikiId'], 100, '', 'OYA_SAIKI_MEI'),
+        Column.refer('P_SAIKI_ID', Messages['M05SaikiGrid.pSaikiId'], 100, '', 'P_SAIKI_MEI'),
         Column.cell('UPDATE_TS', Messages['M05SaikiGrid.updateTs'], 230, 'metaInfo optLock', Slick.Formatters.Extends.Timestamp),
     ];
 });

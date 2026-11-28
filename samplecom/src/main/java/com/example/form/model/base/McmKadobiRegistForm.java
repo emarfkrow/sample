@@ -10,7 +10,7 @@ import jp.co.golorp.emarf.validation.IForm;
  *
  * @author emarfkrow
  */
-public class MsyKadobiRegistForm implements IForm {
+public class McmKadobiRegistForm implements IForm {
 
     /** 稼働年月日 */
     @jakarta.validation.constraints.NotBlank(groups = { jp.co.golorp.emarf.validation.Regist.class, jp.co.golorp.emarf.validation.Delete.class })
@@ -102,6 +102,6 @@ public class MsyKadobiRegistForm implements IForm {
         // 部署ID のマスタチェック
         Map<String, Object> bushoIdParams = new java.util.HashMap<String, Object>();
         bushoIdParams.put("bushoId", this.bushoId);
-        baseProcess.masterCheck(errors, "MhrBushoSearch", "bushoId", bushoIdParams, jp.co.golorp.emarf.util.Messages.get("MsyKadobi.bushoId"));
+        baseProcess.masterCheck(errors, "MhrBushoSearch", "bushoId", bushoIdParams, jp.co.golorp.emarf.util.Messages.get("McmKadobi.bushoId"));
     }
 }

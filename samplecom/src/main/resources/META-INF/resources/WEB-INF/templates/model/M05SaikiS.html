@@ -56,8 +56,8 @@
         <div id="exIdbnBn">
           <label for="M05Saiki.exIdbnBn" th:text="#{M05Saiki.exIdbnBn}">EX_IDBN_BN</label><input type="text" id="M05Saiki.exIdbnBn" name="M05Saiki.exIdbnBn" maxlength="10" class=" refer" data-referFor="M05Saiki.exIdbnBn" data-json="M05IdbnSearch.json" data-srcDef="IDREF_ID:M05Saiki.exIdrefId,IDBN_BN:M05Saiki.exIdbnBn" data-destDef="M05Saiki.exIdbnNo:IDBN_NO" /><a id="M05Saiki.exIdbnBn" th:href="@{/model/M05IdbnS.html}" target="dialog" class=" refer" th:text="#{common.refer}" tabindex="-1">...</a><span id="M05Saiki.exIdbnNo" class=" refer" data-referFor="M05Saiki.exIdbnBn" data-json="M05IdbnSearch.json" data-srcDef="IDREF_ID:M05Saiki.exIdrefId,IDBN_BN:M05Saiki.exIdbnBn" data-destDef="M05Saiki.exIdbnNo:IDBN_NO"></span>
         </div>
-        <div id="oyaSaikiId">
-          <label for="M05Saiki.oyaSaikiId" th:text="#{M05Saiki.oyaSaikiId}">OYA_SAIKI_ID</label><input type="text" id="M05Saiki.oyaSaikiId" name="M05Saiki.oyaSaikiId" maxlength="10" class=" refer" data-referFor="M05Saiki.oyaSaikiId" data-json="M05SaikiSearch.json" data-srcDef="SAIKI_ID:M05Saiki.oyaSaikiId" data-destDef="M05Saiki.oyaSaikiMei:SAIKI_MEI" /><a id="M05Saiki.oyaSaikiId" th:href="@{/model/M05SaikiS.html}" target="dialog" class=" refer" th:text="#{common.refer}" tabindex="-1">...</a><span id="M05Saiki.oyaSaikiMei" class=" refer" data-referFor="M05Saiki.oyaSaikiId" data-json="M05SaikiSearch.json" data-srcDef="SAIKI_ID:M05Saiki.oyaSaikiId" data-destDef="M05Saiki.oyaSaikiMei:SAIKI_MEI"></span>
+        <div id="pSaikiId">
+          <label for="M05Saiki.pSaikiId" th:text="#{M05Saiki.pSaikiId}">P_SAIKI_ID</label><input type="text" id="M05Saiki.pSaikiId" name="M05Saiki.pSaikiId" maxlength="10" class=" refer" data-referFor="M05Saiki.pSaikiId" data-json="M05SaikiSearch.json" data-srcDef="SAIKI_ID:M05Saiki.pSaikiId" data-destDef="M05Saiki.pSaikiMei:SAIKI_MEI" /><a id="M05Saiki.pSaikiId" th:href="@{/model/M05SaikiS.html}" target="dialog" class=" refer" th:text="#{common.refer}" tabindex="-1">...</a><span id="M05Saiki.pSaikiMei" class=" refer" data-referFor="M05Saiki.pSaikiId" data-json="M05SaikiSearch.json" data-srcDef="SAIKI_ID:M05Saiki.pSaikiId" data-destDef="M05Saiki.pSaikiMei:SAIKI_MEI"></span>
         </div>
       </fieldset>
       <div class="buttons">
@@ -82,7 +82,7 @@
         <a id="M05SaikiGrid.norefNo" th:href="@{/model/M05NoS.html?action=M05NoCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{M05NoS.title} + #{common.refer}" tabindex="-1">...</a>
         <a id="M05SaikiGrid.exIdrefId" th:href="@{/model/M05IdS.html?action=M05IdCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{M05IdS.title} + #{common.refer}" tabindex="-1">...</a>
         <a id="M05SaikiGrid.exIdbnBn" th:href="@{/model/M05IdbnS.html?action=M05IdbnCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{M05IdbnS.title} + #{common.refer}" tabindex="-1">...</a>
-        <a id="M05SaikiGrid.oyaSaikiId" th:href="@{/model/M05SaikiS.html?action=M05SaikiCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{M05SaikiS.title} + #{common.refer}" tabindex="-1">...</a>
+        <a id="M05SaikiGrid.pSaikiId" th:href="@{/model/M05SaikiS.html?action=M05SaikiCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{M05SaikiS.title} + #{common.refer}" tabindex="-1">...</a>
         <button type="submit" id="DeleteM05SaikiS" data-action="M05SaikiSDelete.ajax" class="delete selectRows" th:text="#{common.delete}" tabindex="-1">delete</button>
       </div>
       <div class="submits">

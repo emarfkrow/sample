@@ -29,8 +29,8 @@
         <div id="bushoMei">
           <label for="MhrBusho.bushoMei" th:text="#{MhrBusho.bushoMei}">BUSHO_MEI</label><input type="text" id="MhrBusho.bushoMei" name="MhrBusho.bushoMei" maxlength="60" class="" />
         </div>
-        <div id="oyaBushoId">
-          <label for="MhrBusho.oyaBushoId" th:text="#{MhrBusho.oyaBushoId}">OYA_BUSHO_ID</label><input type="text" id="MhrBusho.oyaBushoId" name="MhrBusho.oyaBushoId" maxlength="10" class=" refer" data-referFor="MhrBusho.oyaBushoId" data-json="MhrBushoSearch.json" data-srcDef="BUSHO_ID:MhrBusho.oyaBushoId" data-destDef="MhrBusho.oyaBushoMei:BUSHO_MEI" /><a id="MhrBusho.oyaBushoId" th:href="@{/model/MhrBushoS.html}" target="dialog" class=" refer" th:text="#{common.refer}" tabindex="-1">...</a><span id="MhrBusho.oyaBushoMei" class=" refer" data-referFor="MhrBusho.oyaBushoId" data-json="MhrBushoSearch.json" data-srcDef="BUSHO_ID:MhrBusho.oyaBushoId" data-destDef="MhrBusho.oyaBushoMei:BUSHO_MEI"></span>
+        <div id="pBushoId">
+          <label for="MhrBusho.pBushoId" th:text="#{MhrBusho.pBushoId}">P_BUSHO_ID</label><input type="text" id="MhrBusho.pBushoId" name="MhrBusho.pBushoId" maxlength="10" class=" refer" data-referFor="MhrBusho.pBushoId" data-json="MhrBushoSearch.json" data-srcDef="BUSHO_ID:MhrBusho.pBushoId" data-destDef="MhrBusho.pBushoMei:BUSHO_MEI" /><a id="MhrBusho.pBushoId" th:href="@{/model/MhrBushoS.html}" target="dialog" class=" refer" th:text="#{common.refer}" tabindex="-1">...</a><span id="MhrBusho.pBushoMei" class=" refer" data-referFor="MhrBusho.pBushoId" data-json="MhrBushoSearch.json" data-srcDef="BUSHO_ID:MhrBusho.pBushoId" data-destDef="MhrBusho.pBushoMei:BUSHO_MEI"></span>
         </div>
         <div id="tekiyoBi">
           <label for="MhrBusho.tekiyoBi_1" th:text="#{MhrBusho.tekiyoBi}">TEKIYO_BI</label><input type="text" id="MhrBusho.tekiyoBi_1" name="MhrBusho.tekiyoBi_1" maxlength="10" class=" datepicker" />～<input type="text" id="MhrBusho.tekiyoBi_2" name="MhrBusho.tekiyoBi_2" maxlength="10" class=" datepicker" />
@@ -56,7 +56,7 @@
         <button type="button" class="reset" id="ResetMhrBushoS" th:text="#{common.reset}" onClick="Base.listReset('MhrBusho');">reset</button>
         <a th:href="@{MhrBushoSearch.xlsx(baseMei=#{MhrBushoS.h2})}" id="MhrBushoSearch.xlsx" th:text="#{common.xlsx}" class="output" tabindex="-1">xlsx</a>
         <a th:href="@{MhrBushoSearch.pdf(baseMei=#{MhrBushoS.h2})}" id="MhrBushoSearch.pdf" th:text="#{common.pdf}" class="output" tabindex="-1" target="blank">pdf</a>
-        <a id="MhrBushoGrid.oyaBushoId" th:href="@{/model/MhrBushoS.html?action=MhrBushoCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{MhrBushoS.title} + #{common.refer}" tabindex="-1">...</a>
+        <a id="MhrBushoGrid.pBushoId" th:href="@{/model/MhrBushoS.html?action=MhrBushoCorrect.ajax}" target="dialog" class="refer gridRefer correct" th:text="#{MhrBushoS.title} + #{common.refer}" tabindex="-1">...</a>
       </div>
       <div class="submits">
         <button id="RegistMhrBushoS" type="submit" class="regist" th:text="#{common.regist}">regist</button>

@@ -251,9 +251,9 @@ public class T09Choice implements IEntity {
     }
 
     /**
-     * 選択照会
+     * 選抜照会
      * @param param1 選択ID
-     * @return 選択
+     * @return 選抜
      */
     public static T09Choice get(final Object param1) {
         java.util.List<String> whereList = new java.util.ArrayList<String>();
@@ -279,7 +279,7 @@ public class T09Choice implements IEntity {
     }
 
     /**
-     * 選択追加
+     * 選抜追加
      * @param at システム日時
      * @param by 登録者
      * @return 追加件数
@@ -336,7 +336,7 @@ public class T09Choice implements IEntity {
     }
 
     /**
-     * 選択更新
+     * 選抜更新
      * @param at システム日時
      * @param by 更新者
      * @return 更新件数

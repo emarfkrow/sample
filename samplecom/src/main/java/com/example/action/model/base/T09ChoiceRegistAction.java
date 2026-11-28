@@ -12,13 +12,13 @@ import jp.co.golorp.emarf.util.Messages;
 import jp.co.golorp.emarf.validation.FormValidator;
 
 /**
- * 選択登録
+ * 選抜登録
  *
  * @author emarfkrow
  */
 public class T09ChoiceRegistAction extends BaseAction {
 
-    /** 選択登録処理 */
+    /** 選抜登録処理 */
     @Override
     public Map<String, Object> running(final LocalDateTime at, final String by, final Map<String, Object> form) {
 
@@ -29,7 +29,7 @@ public class T09ChoiceRegistAction extends BaseAction {
         if (e.isNew()) {
 
             if (e.insert(at, by) != 1) {
-                throw new OptLockError("error.cant.insert", "選択");
+                throw new OptLockError("error.cant.insert", "選抜");
             }
 
             map.put("INFO", Messages.get("info.insert"));
@@ -41,7 +41,7 @@ public class T09ChoiceRegistAction extends BaseAction {
             } else if (e.insert(at, by) == 1) {
                 map.put("INFO", Messages.get("info.insert"));
             } else {
-                throw new OptLockError("error.cant.update", "選択");
+                throw new OptLockError("error.cant.update", "選抜");
             }
         }
 

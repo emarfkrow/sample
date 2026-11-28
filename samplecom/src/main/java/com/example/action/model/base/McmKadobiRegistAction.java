@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.example.entity.MsyKadobi;
+import com.example.entity.McmKadobi;
 
 import jp.co.golorp.emarf.action.BaseAction;
 import jp.co.golorp.emarf.exception.OptLockError;
@@ -16,7 +16,7 @@ import jp.co.golorp.emarf.validation.FormValidator;
  *
  * @author emarfkrow
  */
-public class MsyKadobiRegistAction extends BaseAction {
+public class McmKadobiRegistAction extends BaseAction {
 
     /** 稼働日マスタ登録処理 */
     @Override
@@ -24,7 +24,7 @@ public class MsyKadobiRegistAction extends BaseAction {
 
         Map<String, Object> map = new HashMap<String, Object>();
 
-        MsyKadobi e = FormValidator.toBean(MsyKadobi.class.getName(), form);
+        McmKadobi e = FormValidator.toBean(McmKadobi.class.getName(), form);
 
         if (e.isNew()) {
 

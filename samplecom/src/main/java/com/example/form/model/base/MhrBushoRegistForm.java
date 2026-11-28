@@ -47,16 +47,16 @@ public class MhrBushoRegistForm implements IForm {
 
     /** 親部署ID */
     @jakarta.validation.constraints.Pattern(groups = jp.co.golorp.emarf.validation.Regist.class, regexp = "(-?[0-9]{0,10}\\.?[0-9]{0,0}?)?")
-    private String oyaBushoId;
+    private String pBushoId;
 
     /** @return 親部署ID */
-    public String getOyaBushoId() {
-        return oyaBushoId;
+    public String getPBushoId() {
+        return pBushoId;
     }
 
     /** @param p 親部署ID */
-    public void setOyaBushoId(final String p) {
-        this.oyaBushoId = p;
+    public void setPBushoId(final String p) {
+        this.pBushoId = p;
     }
 
     /** 適用日 */
@@ -110,8 +110,8 @@ public class MhrBushoRegistForm implements IForm {
     public void validate(final Map<String, String> errors, final BaseProcess baseProcess) {
 
         // 親部署ID のマスタチェック
-        Map<String, Object> oyaBushoIdParams = new java.util.HashMap<String, Object>();
-        oyaBushoIdParams.put("bushoId", this.oyaBushoId);
-        baseProcess.masterCheck(errors, "MhrBushoSearch", "oyaBushoId", oyaBushoIdParams, jp.co.golorp.emarf.util.Messages.get("MhrBusho.oyaBushoId"));
+        Map<String, Object> pBushoIdParams = new java.util.HashMap<String, Object>();
+        pBushoIdParams.put("bushoId", this.pBushoId);
+        baseProcess.masterCheck(errors, "MhrBushoSearch", "pBushoId", pBushoIdParams, jp.co.golorp.emarf.util.Messages.get("MhrBusho.pBushoId"));
     }
 }

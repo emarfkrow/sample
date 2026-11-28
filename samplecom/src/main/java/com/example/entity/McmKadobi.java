@@ -5,17 +5,17 @@ import jp.co.golorp.emarf.lang.StringUtil;
 import jp.co.golorp.emarf.util.IgnoreCaseLinkedMap;
 
 /**
- * MSY_KADOBI
+ * MCM_KADOBI
  * @author emarfkrow
  */
-public class MsyKadobi implements IEntity {
+public class McmKadobi implements IEntity {
 
     /** デフォルトコンストラクタ */
-    public MsyKadobi() {
+    public McmKadobi() {
     }
 
     /** @param values */
-    public MsyKadobi(final String[] values) {
+    public McmKadobi(final String[] values) {
         this.setKadoYmd(values[0]);
         this.setBushoId(values[1]);
         this.setKadobiF(values[2]);
@@ -27,7 +27,7 @@ public class MsyKadobi implements IEntity {
     }
 
     /** @param map */
-    public MsyKadobi(final java.util.Map<String, Object> map) {
+    public McmKadobi(final java.util.Map<String, Object> map) {
         this.setKadoYmd(IgnoreCaseLinkedMap.get(map, "KADO_YMD"));
         this.setBushoId(IgnoreCaseLinkedMap.get(map, "BUSHO_ID"));
         this.setKadobiF(IgnoreCaseLinkedMap.get(map, "KADOBI_F"));
@@ -261,7 +261,7 @@ public class MsyKadobi implements IEntity {
      * @param param2 部署ID
      * @return 稼働日マスタ
      */
-    public static MsyKadobi get(final Object param1, final Object param2) {
+    public static McmKadobi get(final Object param1, final Object param2) {
         java.util.List<String> whereList = new java.util.ArrayList<String>();
         whereList.add("RTRIM (RTRIM (\"KADO_YMD\"), '　') = RTRIM (RTRIM (:kado_ymd), '　')");
         whereList.add("\"BUSHO_ID\" = :busho_id");
@@ -276,13 +276,13 @@ public class MsyKadobi implements IEntity {
         sql += "    , TO_CHAR (a.\"UPDATE_TS\", 'YYYY-MM-DD HH24:MI:SS.FF3') AS UPDATE_TS \n";
         sql += "    , RTRIM (RTRIM (a.\"UPDATE_USER_ID\"), '　') AS UPDATE_USER_ID \n";
         sql += "FROM \n";
-        sql += "    MSY_KADOBI a \n";
+        sql += "    MCM_KADOBI a \n";
         sql += "WHERE \n";
         sql += String.join(" AND \n", whereList);
         java.util.Map<String, Object> map = new java.util.HashMap<String, Object>();
         map.put("kado_ymd", param1);
         map.put("busho_id", param2);
-        return jp.co.golorp.emarf.sql.Queries.get(sql, map, MsyKadobi.class);
+        return jp.co.golorp.emarf.sql.Queries.get(sql, map, McmKadobi.class);
     }
 
     /**
@@ -292,7 +292,7 @@ public class MsyKadobi implements IEntity {
      * @return 追加件数
      */
     public int insert(final java.time.LocalDateTime at, final String by) {
-        String sql = "INSERT INTO MSY_KADOBI(\r\n      " + names() + "\r\n) VALUES (\r\n      " + values() + "\r\n)";
+        String sql = "INSERT INTO MCM_KADOBI(\r\n      " + names() + "\r\n) VALUES (\r\n      " + values() + "\r\n)";
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
     }
 
@@ -331,7 +331,7 @@ public class MsyKadobi implements IEntity {
      * @return 更新件数
      */
     public int update(final java.time.LocalDateTime at, final String by) {
-        String sql = "UPDATE MSY_KADOBI\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        String sql = "UPDATE MCM_KADOBI\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 
@@ -349,13 +349,13 @@ public class MsyKadobi implements IEntity {
 
     /** @return 削除件数 */
     public int delete() {
-        String sql = "DELETE FROM MSY_KADOBI WHERE " + getWhere();
+        String sql = "DELETE FROM MCM_KADOBI WHERE " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(null, null));
     }
 
     /** @return 削除件数 */
     public static int truncate() {
-        String sql = "TRUNCATE TABLE MSY_KADOBI";
+        String sql = "TRUNCATE TABLE MCM_KADOBI";
         return jp.co.golorp.emarf.sql.Queries.regist(sql, null);
     }
 

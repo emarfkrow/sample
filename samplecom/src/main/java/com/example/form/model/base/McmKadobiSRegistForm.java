@@ -15,39 +15,39 @@ import jp.co.golorp.emarf.validation.IForm;
  *
  * @author emarfkrow
  */
-public class MsyKadobiSRegistForm implements IForm {
+public class McmKadobiSRegistForm implements IForm {
 
     // /** logger */
-    // private static final Logger LOG = LoggerFactory.getLogger(MsyKadobiRegistForm.class);
+    // private static final Logger LOG = LoggerFactory.getLogger(McmKadobiRegistForm.class);
 
     /** 稼働日マスタ登録フォームのリスト */
     @Valid
-    private List<MsyKadobiRegistForm> msyKadobiGrid;
+    private List<McmKadobiRegistForm> mcmKadobiGrid;
 
     /**
      * @return 稼働日マスタ登録フォームのリスト
      */
-    public List<MsyKadobiRegistForm> getMsyKadobiGrid() {
-        return msyKadobiGrid;
+    public List<McmKadobiRegistForm> getMcmKadobiGrid() {
+        return mcmKadobiGrid;
     }
 
     /**
      * @param p 稼働日マスタ登録フォームのリスト
      */
-    public void setMsyKadobiGrid(final List<MsyKadobiRegistForm> p) {
-        this.msyKadobiGrid = p;
+    public void setMcmKadobiGrid(final List<McmKadobiRegistForm> p) {
+        this.mcmKadobiGrid = p;
     }
 
     /** 関連チェック */
     @Override
     public void validate(final Map<String, String> errors, final BaseProcess baseProcess) {
-        if (this.msyKadobiGrid != null) {
-            for (int i = 0; i < this.msyKadobiGrid.size(); i++) {
-                MsyKadobiRegistForm form = this.msyKadobiGrid.get(i);
+        if (this.mcmKadobiGrid != null) {
+            for (int i = 0; i < this.mcmKadobiGrid.size(); i++) {
+                McmKadobiRegistForm form = this.mcmKadobiGrid.get(i);
                 if (form != null) {
                     Map<String, String> gridErrors = new java.util.LinkedHashMap<String, String>();
                     form.validate(gridErrors, baseProcess);
-                    BaseProcess.copyGridErrors(errors, "MsyKadobiGrid", i, gridErrors);
+                    BaseProcess.copyGridErrors(errors, "McmKadobiGrid", i, gridErrors);
                 }
             }
         }

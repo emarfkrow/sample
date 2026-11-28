@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.example.entity.MsyKadobi;
+import com.example.entity.McmKadobi;
 
 import jp.co.golorp.emarf.action.BaseAction;
 import jp.co.golorp.emarf.exception.OptLockError;
@@ -17,7 +17,7 @@ import jp.co.golorp.emarf.validation.FormValidator;
  *
  * @author emarfkrow
  */
-public class MsyKadobiSRegistAction extends BaseAction {
+public class McmKadobiSRegistAction extends BaseAction {
 
     /** 稼働日マスタ一覧登録処理 */
     @Override
@@ -28,7 +28,7 @@ public class MsyKadobiSRegistAction extends BaseAction {
         int count = 0;
 
         @SuppressWarnings("unchecked")
-        List<Map<String, Object>> data = (List<Map<String, Object>>) form.get("MsyKadobiGrid");
+        List<Map<String, Object>> data = (List<Map<String, Object>>) form.get("McmKadobiGrid");
         if (data != null) {
             for (Map<String, Object> row : data) {
 
@@ -36,7 +36,7 @@ public class MsyKadobiSRegistAction extends BaseAction {
                     continue;
                 }
 
-                MsyKadobi e = FormValidator.toBean(MsyKadobi.class.getName(), row);
+                McmKadobi e = FormValidator.toBean(McmKadobi.class.getName(), row);
 
                 if (e.isNew()) {
 

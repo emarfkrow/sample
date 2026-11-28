@@ -1,0 +1,3 @@
+/**
+ * MCM_KADOBI script
+ */

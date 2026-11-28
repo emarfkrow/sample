@@ -6,6 +6,12 @@
       <a href="javascript: void(0);" class="toggle"></a>
     </div>
     <dl>
+      <dt id="CM" th:text="#{nav.dt.CM}">CM</dt>
+      <dd>
+        <ul>
+          <li><a id="McmKadobi" th:href="@{/model/McmKadobiS.html}" th:text="#{nav.McmKadobiS}" class="table M">MCM_KADOBI</a></li>
+        </ul>
+      </dd>
       <dt id="HR" th:text="#{nav.dt.HR}">HR</dt>
       <dd>
         <ul>
@@ -142,7 +148,6 @@
       <dt id="SY" th:text="#{nav.dt.SY}">SY</dt>
       <dd>
         <ul>
-          <li><a id="MsyKadobi" th:href="@{/model/MsyKadobiS.html}" th:text="#{nav.MsyKadobiS}" class="table M">MSY_KADOBI</a></li>
           <li><a id="MsyKbn" th:href="@{/model/MsyKbnS.html}" th:text="#{nav.MsyKbnS}" class="table M">MSY_KBN</a></li>
           <li><a id="MsyTax" th:href="@{/model/MsyTaxS.html}" th:text="#{nav.MsyTaxS}" class="table M">MSY_TAX</a></li>
           <li><a id="MsyTsuka" th:href="@{/model/MsyTsukaS.html}" th:text="#{nav.MsyTsukaS}" class="table M">MSY_TSUKA</a></li>
