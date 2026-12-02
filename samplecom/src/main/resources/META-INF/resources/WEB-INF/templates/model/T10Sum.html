@@ -52,14 +52,14 @@
         <a th:href="@{T10SumGet.xlsx(baseMei=#{T10Sum.h2})}" id="T10SumGet.xlsx" th:text="#{common.xlsx}" class="output" tabindex="-1">xlsx</a>
         <a th:href="@{T10SumGet.pdf(baseMei=#{T10Sum.h2})}" id="T10SumGet.pdf" th:text="#{common.pdf}" class="output" tabindex="-1" target="blank">pdf</a>
         <div class="summary T10Grp1s">
-          <label>GRP1_ID: </label>
-          <span id="T10Grp1.grp1Id"></span>
           <input type="hidden" id="T10Grp1.grp1Id" name="T10Grp1.grp1Id" />
+          <h3 th:text="#{T10Grp1.h3}">h3</h3>
+          <div id="T10Grp1Grid" data-frozenColumn="1" th:data-href="@{/model/T10Grp1.html}" class="childs"></div>
         </div>
         <div class="summary T10Grp2s">
-          <label>GRP2_ID: </label>
-          <span id="T10Grp2.grp2Id"></span>
           <input type="hidden" id="T10Grp2.grp2Id" name="T10Grp2.grp2Id" />
+          <h3 th:text="#{T10Grp2.h3}">h3</h3>
+          <div id="T10Grp2Grid" data-frozenColumn="1" th:data-href="@{/model/T10Grp2.html}" class="childs"></div>
         </div>
       </div>
       <div class="submits">
