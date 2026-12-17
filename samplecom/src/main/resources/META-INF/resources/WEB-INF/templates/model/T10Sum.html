@@ -24,6 +24,19 @@
   <div layout:fragment="article">
     <h2 th:text="#{T10Sum.h2}">h2</h2>
     <form name="T10SumRegistForm" action="T10SumRegist.ajax" class="regist">
+      <fieldset class="parent">
+        <legend th:text="#{SummaryOfs.legend}">legend</legend>
+        <div class="summary T10Grp1s">
+          <input type="hidden" id="T10Grp1.grp1Id" name="T10Grp1.grp1Id" />
+          <h3 th:text="#{T10Grp1.h3}">h3</h3>
+          <div id="T10Grp1Grid" data-frozenColumn="1" th:data-href="@{/model/T10Grp1.html}" data-editable="false" class="summaryOfs"></div>
+        </div>
+        <div class="summary T10Grp2s">
+          <input type="hidden" id="T10Grp2.grp2Id" name="T10Grp2.grp2Id" />
+          <h3 th:text="#{T10Grp2.h3}">h3</h3>
+          <div id="T10Grp2Grid" data-frozenColumn="1" th:data-href="@{/model/T10Grp2.html}" data-editable="false" class="summaryOfs"></div>
+        </div>
+      </fieldset>
       <fieldset>
         <legend th:text="#{T10Sum.legend}">legend</legend>
         <div id="sumId">
@@ -51,16 +64,6 @@
         <button type="button" id="RefreshT10Sum" th:text="#{common.reset}" class="reset" onClick="Dialogate.refresh(event);">reset</button>
         <a th:href="@{T10SumGet.xlsx(baseMei=#{T10Sum.h2})}" id="T10SumGet.xlsx" th:text="#{common.xlsx}" class="output" tabindex="-1">xlsx</a>
         <a th:href="@{T10SumGet.pdf(baseMei=#{T10Sum.h2})}" id="T10SumGet.pdf" th:text="#{common.pdf}" class="output" tabindex="-1" target="blank">pdf</a>
-        <div class="summary T10Grp1s">
-          <input type="hidden" id="T10Grp1.grp1Id" name="T10Grp1.grp1Id" />
-          <h3 th:text="#{T10Grp1.h3}">h3</h3>
-          <div id="T10Grp1Grid" data-frozenColumn="1" th:data-href="@{/model/T10Grp1.html}" class="childs"></div>
-        </div>
-        <div class="summary T10Grp2s">
-          <input type="hidden" id="T10Grp2.grp2Id" name="T10Grp2.grp2Id" />
-          <h3 th:text="#{T10Grp2.h3}">h3</h3>
-          <div id="T10Grp2Grid" data-frozenColumn="1" th:data-href="@{/model/T10Grp2.html}" class="childs"></div>
-        </div>
       </div>
       <div class="submits">
         <button id="DeleteT10Sum" type="submit" class="delete" data-action="T10SumDelete.ajax" th:text="#{common.delete}" tabindex="-1">delete</button>
