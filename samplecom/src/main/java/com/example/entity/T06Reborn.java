@@ -329,6 +329,33 @@ public class T06Reborn implements IEntity {
         }
 
         String sql = "UPDATE T06_REBORN\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 転生更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：転生明細の登録
+        if (this.t06RebornDets != null) {
+            for (T06RebornDet t06RebornDet : this.t06RebornDets) {
+                if (t06RebornDet == null) {
+                    continue;
+                }
+                t06RebornDet.setRebornId(this.rebornId);
+                if (t06RebornDet.isNew()) {
+                    t06RebornDet.insert(at, by);
+                } else {
+                    t06RebornDet.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE T06_REBORN\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

@@ -294,6 +294,33 @@ public class MsyKbn implements IEntity {
         }
 
         String sql = "UPDATE MSY_KBN\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 区分マスタ更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：区分値マスタの登録
+        if (this.msyKbnVals != null) {
+            for (MsyKbnVal msyKbnVal : this.msyKbnVals) {
+                if (msyKbnVal == null) {
+                    continue;
+                }
+                msyKbnVal.setKbnNm(this.kbnNm);
+                if (msyKbnVal.isNew()) {
+                    msyKbnVal.insert(at, by);
+                } else {
+                    msyKbnVal.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE MSY_KBN\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

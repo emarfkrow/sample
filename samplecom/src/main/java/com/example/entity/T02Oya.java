@@ -334,6 +334,48 @@ public class T02Oya implements IEntity {
         }
 
         String sql = "UPDATE T02_OYA\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 親更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：子なしの登録
+        if (this.t02Dinkss != null) {
+            for (T02Dinks t02Dinks : this.t02Dinkss) {
+                if (t02Dinks == null) {
+                    continue;
+                }
+                t02Dinks.setOyaId(this.oyaId);
+                if (t02Dinks.isNew()) {
+                    t02Dinks.insert(at, by);
+                } else {
+                    t02Dinks.update(at, by);
+                }
+            }
+        }
+
+        // 子：子の登録
+        if (this.t02Kos != null) {
+            for (T02Ko t02Ko : this.t02Kos) {
+                if (t02Ko == null) {
+                    continue;
+                }
+                t02Ko.setOyaId(this.oyaId);
+                if (t02Ko.isNew()) {
+                    t02Ko.insert(at, by);
+                } else {
+                    t02Ko.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE T02_OYA\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

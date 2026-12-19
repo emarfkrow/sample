@@ -309,6 +309,33 @@ public class T07Org implements IEntity {
         }
 
         String sql = "UPDATE T07_ORG\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 起源更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：起源明細の登録
+        if (this.t07OrgDets != null) {
+            for (T07OrgDet t07OrgDet : this.t07OrgDets) {
+                if (t07OrgDet == null) {
+                    continue;
+                }
+                t07OrgDet.setOrgId(this.orgId);
+                if (t07OrgDet.isNew()) {
+                    t07OrgDet.insert(at, by);
+                } else {
+                    t07OrgDet.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE T07_ORG\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

@@ -33,6 +33,22 @@ public class T10SumDeleteAction extends BaseAction {
 
         T10Sum e = FormValidator.toBean(T10Sum.class.getName(), form);
 
+        // 集団１の集約先の消込
+        e.referT10Grp1s().forEach(t10Grp1 -> {
+            t10Grp1.setSumId(null);
+            if (t10Grp1.update(at, by) != 1) {
+                throw new OptLockError("error.cant.update", "集団１");
+            }
+        });
+
+        // 集団２の集約先の消込
+        e.referT10Grp2s().forEach(t10Grp2 -> {
+            t10Grp2.setSumId(null);
+            if (t10Grp2.update(at, by) != 1) {
+                throw new OptLockError("error.cant.update", "集団２");
+            }
+        });
+
         if (e.delete() != 1) {
             throw new OptLockError("error.cant.delete", "集約");
         }

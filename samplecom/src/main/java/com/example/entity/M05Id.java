@@ -309,6 +309,33 @@ public class M05Id implements IEntity {
         }
 
         String sql = "UPDATE M05_ID\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * IDマスタ更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：ID連番マスタの登録
+        if (this.m05Idbns != null) {
+            for (M05Idbn m05Idbn : this.m05Idbns) {
+                if (m05Idbn == null) {
+                    continue;
+                }
+                m05Idbn.setIdrefId(this.idrefId);
+                if (m05Idbn.isNew()) {
+                    m05Idbn.insert(at, by);
+                } else {
+                    m05Idbn.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE M05_ID\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

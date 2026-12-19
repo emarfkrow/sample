@@ -351,6 +351,40 @@ public class T02Dinks implements IEntity {
         }
 
         String sql = "UPDATE T02_DINKS\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 子なし更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 兄弟：子の登録
+        if (this.t02Ko != null) {
+            t02Ko.setOyaId(this.getOyaId());
+            t02Ko.setKoBn(this.getKoBn());
+            if (t02Ko.isNew()) {
+                t02Ko.insert(at, by);
+            } else {
+                t02Ko.update(at, by);
+            }
+        }
+
+        // 兄弟：孤児の登録
+        if (this.t02Orphan != null) {
+            t02Orphan.setOyaId(this.getOyaId());
+            t02Orphan.setKoBn(this.getKoBn());
+            if (t02Orphan.isNew()) {
+                t02Orphan.insert(at, by);
+            } else {
+                t02Orphan.update(at, by);
+            }
+        }
+
+        String sql = "UPDATE T02_DINKS\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

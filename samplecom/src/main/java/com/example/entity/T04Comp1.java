@@ -359,6 +359,34 @@ public class T04Comp1 implements IEntity {
         }
 
         String sql = "UPDATE T04_COMP1\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 複合１更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：複合２の登録
+        if (this.t04Comp2s != null) {
+            for (T04Comp2 t04Comp2 : this.t04Comp2s) {
+                if (t04Comp2 == null) {
+                    continue;
+                }
+                t04Comp2.setRef1Id(this.ref1Id);
+                t04Comp2.setRef2Id(this.ref2Id);
+                if (t04Comp2.isNew()) {
+                    t04Comp2.insert(at, by);
+                } else {
+                    t04Comp2.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE T04_COMP1\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

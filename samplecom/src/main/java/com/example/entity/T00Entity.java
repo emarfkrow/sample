@@ -939,6 +939,34 @@ public class T00Entity implements IEntity {
         }
 
         String sql = "UPDATE T00_ENTITY\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * エンティティ更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 決裁：決裁フローの登録
+        if (!jp.co.golorp.emarf.lang.StringUtil.isNullOrWhiteSpace(this.statusKb) && !jp.co.golorp.emarf.lang.StringUtil.isNullOrWhiteSpace(this.riyuTx)) {
+            T03StatusKb t03StatusKb = new T03StatusKb();
+            t03StatusKb.setTableNm("T00_ENTITY");
+            t03StatusKb.setPrimaryKeys(String.join(",", this.getEntityId().toString()));
+            t03StatusKb.setStatusKb(this.statusKb);
+            t03StatusKb.setKessaiTs(at);
+            t03StatusKb.setKessaiId(by);
+            t03StatusKb.setRiyuTx(this.riyuTx);
+            t03StatusKb.setInsertTs(this.insertTs);
+            t03StatusKb.setInsertUserId(this.insertUserId);
+            t03StatusKb.setUpdateTs(this.updateTs);
+            t03StatusKb.setUpdateUserId(this.updateUserId);
+            t03StatusKb.insert(at, by);
+        }
+
+        String sql = "UPDATE T00_ENTITY\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

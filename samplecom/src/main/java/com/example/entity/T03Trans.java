@@ -359,6 +359,46 @@ public class T03Trans implements IEntity {
         t03TransHis.insert(at, by);
 
         String sql = "UPDATE T03_TRANS\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 変遷更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 決裁：決裁フローの登録
+        if (!jp.co.golorp.emarf.lang.StringUtil.isNullOrWhiteSpace(this.statusKb) && !jp.co.golorp.emarf.lang.StringUtil.isNullOrWhiteSpace(this.riyuTx)) {
+            T03StatusKb t03StatusKb = new T03StatusKb();
+            t03StatusKb.setTableNm("T03_TRANS");
+            t03StatusKb.setPrimaryKeys(String.join(",", this.getTransId().toString()));
+            t03StatusKb.setStatusKb(this.statusKb);
+            t03StatusKb.setKessaiTs(at);
+            t03StatusKb.setKessaiId(by);
+            t03StatusKb.setRiyuTx(this.riyuTx);
+            t03StatusKb.setInsertTs(this.insertTs);
+            t03StatusKb.setInsertUserId(this.insertUserId);
+            t03StatusKb.setUpdateTs(this.updateTs);
+            t03StatusKb.setUpdateUserId(this.updateUserId);
+            t03StatusKb.insert(at, by);
+        }
+
+        // 履歴：変遷履歴の登録
+        T03TransHis t03TransHis = new T03TransHis();
+        t03TransHis.setTransId(this.transId);
+        t03TransHis.setTransInfo(this.transInfo);
+        t03TransHis.setStatusKb(this.statusKb);
+        t03TransHis.setInsertTs(this.insertTs);
+        t03TransHis.setInsertUserId(this.insertUserId);
+        t03TransHis.setUpdateTs(this.updateTs);
+        t03TransHis.setUpdateUserId(this.updateUserId);
+        t03TransHis.setRiyuTx(this.riyuTx);
+        t03TransHis.insert(at, by);
+
+        String sql = "UPDATE T03_TRANS\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

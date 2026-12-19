@@ -300,6 +300,28 @@ public class T01Younger implements IEntity {
         }
 
         String sql = "UPDATE T01_YOUNGER\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 弟更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 兄弟：末弟の登録
+        if (this.t01Youngest != null) {
+            t01Youngest.setBroId(this.getBroId());
+            if (t01Youngest.isNew()) {
+                t01Youngest.insert(at, by);
+            } else {
+                t01Youngest.update(at, by);
+            }
+        }
+
+        String sql = "UPDATE T01_YOUNGER\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 

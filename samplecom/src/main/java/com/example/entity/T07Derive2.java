@@ -329,6 +329,33 @@ public class T07Derive2 implements IEntity {
         }
 
         String sql = "UPDATE T07_DERIVE2\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
+        return jp.co.golorp.emarf.sql.Queries.regist(sql, toMap(at, by));
+    }
+
+    /**
+     * 派生２更新
+     * @param at システム日時
+     * @param by 更新者
+     * @return 更新件数
+     */
+    public int adjust(final java.time.LocalDateTime at, final String by) {
+
+        // 子：派生２明細の登録
+        if (this.t07Derive2Dets != null) {
+            for (T07Derive2Det t07Derive2Det : this.t07Derive2Dets) {
+                if (t07Derive2Det == null) {
+                    continue;
+                }
+                t07Derive2Det.setDerive2Id(this.derive2Id);
+                if (t07Derive2Det.isNew()) {
+                    t07Derive2Det.insert(at, by);
+                } else {
+                    t07Derive2Det.update(at, by);
+                }
+            }
+        }
+
+        String sql = "UPDATE T07_DERIVE2\r\nSET\r\n      " + getSet() + "\r\nWHERE\r\n    " + getWhere();
         return jp.co.golorp.emarf.sql.Queries.regist(sql, toValueMap(at, by));
     }
 
